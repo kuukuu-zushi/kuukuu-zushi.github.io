@@ -107,86 +107,6 @@ button {
 }
 
 /* ===================================
-   Header
-   =================================== */
-.header {
-  position: fixed;
-  top: var(--notice-bar-height, 0px);
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  transition: all 0.4s ease;
-  background-color: transparent;
-  transform: translateY(-100%);
-  opacity: 0;
-}
-
-.header.scrolled {
-  background-color: rgba(245, 239, 230, 0.98);
-  box-shadow: var(--shadow-sm);
-  border-bottom: 1px solid var(--color-border);
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.header-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--spacing-md);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo a {
-  font-size: 28px;
-  font-weight: 900;
-  color: var(--color-primary);
-}
-
-.nav-list {
-  display: flex;
-  gap: var(--spacing-md);
-}
-
-.nav-link {
-  font-weight: 500;
-  color: var(--color-text);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border-radius: 8px;
-  transition: var(--transition);
-}
-
-.nav-link:hover {
-  background-color: var(--color-bg-alt);
-  color: var(--color-primary);
-}
-
-.header.scrolled .logo a {
-  color: var(--color-primary);
-}
-
-.header.scrolled .nav-link {
-  color: var(--color-text);
-}
-
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 6px;
-  width: 30px;
-  height: 24px;
-}
-
-.hamburger span {
-  width: 100%;
-  height: 3px;
-  background-color: var(--color-primary);
-  border-radius: 3px;
-  transition: var(--transition);
-}
-
-/* ===================================
    Notice Bar (お知らせバナー)
    =================================== */
 .notice-bar {
@@ -240,7 +160,7 @@ button {
   right: 0;
   bottom: 0;
   background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-              url('../img/fv01喰う喰う.jpg') center/cover no-repeat;
+              url('../img/hero.jpg') center/cover no-repeat;
   z-index: -1;
 }
 

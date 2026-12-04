@@ -129,69 +129,6 @@
     font-size: 36px;
   }
 
-  /* Header */
-  .header {
-    padding: 0;
-  }
-
-  .header-container {
-    padding: var(--spacing-sm) var(--spacing-md);
-  }
-
-  .logo a {
-    font-size: 22px;
-  }
-
-  .nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(26, 26, 26, 0.98);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition);
-    z-index: 999;
-  }
-
-  .nav.active {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .nav-list {
-    flex-direction: column;
-    gap: var(--spacing-md);
-    text-align: center;
-    padding: var(--spacing-md);
-  }
-
-  .nav-link {
-    font-size: 22px;
-    color: white;
-    padding: var(--spacing-sm);
-    display: block;
-  }
-
-  .nav-link:hover {
-    background-color: transparent;
-    color: var(--color-primary);
-  }
-
-  .hamburger {
-    display: flex;
-    z-index: 1001;
-    padding: var(--spacing-xs);
-  }
-
-  .header.scrolled .hamburger span {
-    background-color: var(--color-primary);
-  }
-
   /* Notice Bar */
   .notice-bar {
     padding: var(--spacing-xs) var(--spacing-sm);
@@ -469,15 +406,6 @@
 
   .container {
     padding: 0 var(--spacing-sm);
-  }
-
-  /* Header */
-  .header-container {
-    padding: var(--spacing-sm);
-  }
-
-  .logo a {
-    font-size: 24px;
   }
 
   /* Notice Bar */
@@ -834,7 +762,6 @@
 @media (hover: none) and (pointer: coarse) {
   /* Increase touch target size */
   .btn,
-  .nav-link,
   .phone-link {
     min-height: 44px;
     display: inline-flex;
@@ -872,8 +799,8 @@
   .notice-bar,
   .hero,
   .back-to-top,
-  .modal,
-  .hamburger {
+  .mobile-cta,
+  .drawer {
     display: none !important;
   }
 

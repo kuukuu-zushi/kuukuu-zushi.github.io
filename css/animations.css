@@ -193,35 +193,6 @@ body {
   }
 }
 
-/* Menu Overlay Animation */
-.nav.active {
-  animation: slideDown 0.3s ease-out;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Hamburger Menu Animation */
-.hamburger.active span:nth-child(1) {
-  transform: rotate(45deg) translate(8px, 8px);
-}
-
-.hamburger.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(8px, -8px);
-}
-
 /* Smooth Gradient Animation */
 @keyframes gradient-shift {
   0% {
@@ -235,10 +206,6 @@ body {
   }
 }
 
-.hero-background {
-  background-size: 200% 200%;
-  animation: gradient-shift 15s ease infinite;
-}
 
 /* Text Reveal Animation */
 @keyframes text-reveal {
@@ -379,11 +346,6 @@ body {
   }
 }
 
-/* Parallax Effect (handled by JS but CSS transition) */
-.hero-background,
-.about {
-  transition: transform 0.1s ease-out;
-}
 
 /* Scroll Progress Indicator */
 @keyframes progress {
@@ -451,8 +413,7 @@ body {
 /* Performance Optimization */
 .animate-on-scroll,
 .menu-card,
-.btn,
-.hero-background {
+.btn {
   will-change: transform, opacity;
 }
 

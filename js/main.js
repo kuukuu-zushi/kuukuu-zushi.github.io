@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Hamburger Menu
   // ===================================
   initHamburgerMenu();
+  initMobileCta();
+  initScrollSpy();
 
   // ===================================
   // Back to Top Button
@@ -62,14 +64,8 @@ function initSmoothScroll() {
 
       if (target) {
         e.preventDefault();
+        if (window.closeDrawer) window.closeDrawer();
 
-        // Close mobile menu if open
-        const nav = document.getElementById('nav');
-        const hamburger = document.getElementById('hamburger');
-        if (nav && nav.classList.contains('active')) {
-          nav.classList.remove('active');
-          hamburger.classList.remove('active');
-        }
 
         // Calculate offset (header + notice bar height)
         const header = document.getElementById('header');
@@ -106,7 +102,7 @@ function initStickyHeader() {
   if (!header) return;
 
   const handleScroll = () => {
-    if (window.scrollY > 100) {
+    if (window.scrollY > 40) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
@@ -130,45 +126,86 @@ function initStickyHeader() {
 }
 
 /**
- * Hamburger Menu
- * Toggles mobile navigation menu
+ * Hamburger Menu + Drawer
  */
 function initHamburgerMenu() {
   const hamburger = document.getElementById('hamburger');
-  const nav = document.getElementById('nav');
+  const drawer = document.getElementById('drawer');
+  if (!hamburger || !drawer) return;
 
-  if (!hamburger || !nav) return;
+  const open = () => {
+    drawer.classList.add('open');
+    hamburger.classList.add('active');
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', 'メニューを閉じる');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('menu-open');
+  };
 
-  // Toggle menu on hamburger click
+  const close = () => {
+    drawer.classList.remove('open');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'メニューを開く');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('menu-open');
+  };
+
   hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    nav.classList.toggle('active');
+    drawer.classList.contains('open') ? close() : open();
+  });
 
-    // Prevent body scroll when menu is open
-    if (nav.classList.contains('active')) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+  drawer.querySelectorAll('[data-close-drawer], a').forEach(el => {
+    el.addEventListener('click', close);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      close();
+      hamburger.focus();
     }
   });
 
-  // Close menu when clicking outside
-  nav.addEventListener('click', (e) => {
-    if (e.target === nav) {
-      hamburger.classList.remove('active');
-      nav.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  });
-
-  // Close menu on window resize (if switching to desktop)
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 767) {
-      hamburger.classList.remove('active');
-      nav.classList.remove('active');
-      document.body.style.overflow = '';
-    }
+    if (window.innerWidth > 767) close();
   });
+
+  window.closeDrawer = close;
+}
+
+/**
+ * Mobile bottom CTA bar
+ */
+function initMobileCta() {
+  const bar = document.getElementById('mobile-cta');
+  const hero = document.getElementById('hero');
+  if (!bar) return;
+
+  const update = () => {
+    const threshold = hero ? hero.offsetHeight * 0.6 : 400;
+    bar.classList.toggle('visible', window.scrollY > threshold);
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}
+
+/**
+ * Highlight current section in navigation
+ */
+function initScrollSpy() {
+  if (!('IntersectionObserver' in window)) return;
+  const links = document.querySelectorAll('.nav-link, .drawer-link');
+  const sections = document.querySelectorAll('main section[id]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const id = '#' + entry.target.id;
+      links.forEach(link => link.classList.toggle('is-current', link.getAttribute('href') === id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+
+  sections.forEach(section => observer.observe(section));
 }
 
 /**

@@ -8,11 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Scroll Animations
   // ===================================
   initScrollAnimations();
-
-  // ===================================
-  // Parallax Effects
-  // ===================================
-  initParallax();
 });
 
 /**
@@ -75,61 +70,6 @@ function initScrollAnimations() {
   rotateElements.forEach(element => {
     observer.observe(element);
   });
-}
-
-/**
- * Parallax Effects
- * Creates parallax scrolling effect on hero and about sections
- */
-function initParallax() {
-  // Check if user prefers reduced motion
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (prefersReducedMotion) {
-    return; // Skip parallax if user prefers reduced motion
-  }
-
-  const heroBackground = document.querySelector('.hero-background');
-  const aboutSection = document.querySelector('.about');
-
-  // Throttle parallax updates for performance
-  let ticking = false;
-
-  const updateParallax = () => {
-    const scrolled = window.pageYOffset;
-
-    // Hero parallax (slower movement)
-    if (heroBackground) {
-      const heroOffset = scrolled * 0.5;
-      heroBackground.style.transform = `translateY(${heroOffset}px)`;
-    }
-
-    // About section parallax (even slower)
-    if (aboutSection) {
-      const aboutRect = aboutSection.getBoundingClientRect();
-      const aboutTop = aboutRect.top + scrolled;
-      const aboutOffset = (scrolled - aboutTop) * 0.2;
-
-      if (aboutRect.top < window.innerHeight && aboutRect.bottom > 0) {
-        aboutSection.style.transform = `translateY(${aboutOffset}px)`;
-      }
-    }
-
-    ticking = false;
-  };
-
-  const requestParallaxUpdate = () => {
-    if (!ticking) {
-      window.requestAnimationFrame(updateParallax);
-      ticking = true;
-    }
-  };
-
-  // Listen to scroll events
-  window.addEventListener('scroll', requestParallaxUpdate, { passive: true });
-
-  // Initial update
-  updateParallax();
 }
 
 /**
