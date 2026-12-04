@@ -166,7 +166,7 @@ button {
 
 /* Decorative Elements */
 .hero-background::after {
-  content: '🌀';
+  content: none; /* 青い渦の絵文字はサイトの色に合わないため非表示 */
   position: absolute;
   font-size: 70px;
   opacity: 0.1;
@@ -949,7 +949,7 @@ button {
 }
 
 .reservation::after {
-  content: '🌀';
+  content: none; /* 青い渦の絵文字はサイトの色に合わないため非表示 */
   position: absolute;
   font-size: 80px;
   opacity: 0.06;
@@ -1124,7 +1124,7 @@ button {
 
 /* Decorative Elements */
 .access::before {
-  content: '🌀';
+  content: none; /* 青い渦の絵文字はサイトの色に合わないため非表示 */
   position: absolute;
   font-size: 90px;
   opacity: 0.05;

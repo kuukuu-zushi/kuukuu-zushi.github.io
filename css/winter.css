@@ -27,7 +27,7 @@
   top: -40px;
   color: #fff;
   line-height: 1;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
   user-select: none;
   will-change: transform;
   animation-name: snow-fall;
@@ -44,10 +44,10 @@
   animation-direction: alternate;
 }
 
-/* 明るい背景の上では、青みのある結晶で見えるように */
+/* 明るい背景の上では、サイトのベージュになじむ砂色の結晶に */
 .snowfall-soft .snowflake {
-  color: #b9d3e6;
-  text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+  color: #c4ae94;
+  text-shadow: none;
 }
 
 @keyframes snow-fall {
@@ -56,8 +56,8 @@
 }
 
 @keyframes snow-sway {
-  from { transform: translateX(calc(var(--sway, 30px) * -1)) rotate(0deg); }
-  to   { transform: translateX(var(--sway, 30px)) rotate(180deg); }
+  from { transform: translateX(calc(var(--sway, 30px) * -1)) rotate(-30deg); }
+  to   { transform: translateX(var(--sway, 30px)) rotate(60deg); }
 }
 
 /* コンテンツを雪より前面に */
@@ -67,10 +67,10 @@
   z-index: 1;
 }
 
-/* ヒーロー：冬の夜っぽいブルーの空気感＋足元に雪だまり */
+/* ヒーロー：落ち着いた暖色の夜の空気感＋足元に雪だまり */
 .winter .hero-background {
   background:
-    linear-gradient(180deg, rgba(20, 35, 60, 0.45) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.45) 100%),
+    linear-gradient(180deg, rgba(30, 22, 18, 0.45) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.45) 100%),
     url('../img/hero.jpg') center/cover no-repeat;
 }
 
@@ -95,8 +95,7 @@
 }
 
 .winter .hero-title {
-  text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.7),
-               0 0 24px rgba(190, 220, 255, 0.55);
+  text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.7);
 }
 
 /* 冬季限定バッジ */
@@ -106,20 +105,15 @@
   display: inline-block;
   margin: 0 0.6em;
   letter-spacing: 0;
-  opacity: 0.85;
-  animation: flake-spin 8s linear infinite;
-}
-
-@keyframes flake-spin {
-  to { transform: rotate(360deg); }
+  opacity: 0.7;
 }
 
 /* 見出しの両脇に小さな結晶 */
 .winter .section-title::before,
 .winter .section-title::after {
   content: '❅';
-  font-size: 0.45em;
-  color: #9fc3dc;
+  font-size: 0.4em;
+  color: #c4ae94;
   vertical-align: middle;
   margin: 0 0.5em;
   font-weight: 400;
@@ -139,33 +133,16 @@
 /* 唐辛子の飾りを雪の結晶に */
 .winter .about-highlight::before {
   content: '❄';
-  color: #9fc3dc;
-  opacity: 0.7;
-}
-
-/* 雲をほんのり霜色に */
-.winter .cloud {
-  background: #f4f8fb;
-}
-
-/* カードに薄い霜のふち */
-.winter .menu-card,
-.winter .reservation-info {
-  border-color: #d7e3ea;
-  box-shadow: var(--shadow-md), 0 0 0 4px rgba(214, 230, 240, 0.35);
+  color: #c4ae94;
+  opacity: 0.8;
 }
 
 /* 予約・アクセスの飾りを雪に */
 .winter .reservation::before,
 .winter .access::before {
   content: '❄';
-  color: #7fa9c6;
+  color: #b49a7c;
   opacity: 0.12;
-}
-
-/* フッター上部に雪のライン */
-.winter .footer {
-  border-top: 4px solid #e6eef3;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,7 +11,7 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion) return;
 
-  var glyphs = ['❄', '❅', '❆', '•'];
+  var glyphs = ['❄', '❅', '❆'];
 
   function rand(min, max) {
     return Math.random() * (max - min) + min;
@@ -26,11 +26,11 @@
     for (var i = 0; i < count; i++) {
       var flake = document.createElement('span');
       var glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
-      var size = glyph === '•' ? rand(4, 9) : rand(opts.minSize, opts.maxSize);
+      var size = rand(opts.minSize, opts.maxSize);
       var duration = rand(opts.minDur, opts.maxDur);
       var inner = document.createElement('span');
       var fallDelay = -rand(0, duration);
-      var swayDur = rand(3, 6);
+      var swayDur = rand(7, 11);
       flake.className = 'snowflake';
       inner.className = 'snowflake-inner';
       inner.textContent = glyph;
@@ -40,8 +40,8 @@
       flake.style.animationDuration = duration + 's';
       flake.style.animationDelay = fallDelay + 's';
       inner.style.animationDuration = swayDur.toFixed(1) + 's';
-      inner.style.animationDelay = (-rand(0, 6)).toFixed(1) + 's';
-      inner.style.setProperty('--sway', rand(15, 45).toFixed(0) + 'px');
+      inner.style.animationDelay = (-rand(0, 11)).toFixed(1) + 's';
+      inner.style.setProperty('--sway', rand(20, 50).toFixed(0) + 'px');
       flake.appendChild(inner);
       layer.appendChild(flake);
     }
@@ -68,22 +68,23 @@
   document.addEventListener('DOMContentLoaded', function () {
     var isMobile = window.innerWidth < 768;
 
-    // ヒーロー：しっかり降る雪
-    makeSnow(document.querySelector('.hero'), isMobile ? 28 : 55, {
-      minSize: 10, maxSize: 24, minDur: 9, maxDur: 18, minOpacity: 0.55, maxOpacity: 0.95
+    // 大人っぽく落ち着いた雪：大きめの結晶が、少しだけ、ゆっくり降る
+    // ヒーロー
+    makeSnow(document.querySelector('.hero'), isMobile ? 7 : 12, {
+      minSize: 18, maxSize: 32, minDur: 20, maxDur: 32, minOpacity: 0.45, maxOpacity: 0.8
     });
 
-    // お店について・看板メニュー：控えめな雪
+    // お店について・看板メニュー：ごく控えめ
     var soft = {
       className: 'snowfall-soft',
-      minSize: 10, maxSize: 20, minDur: 14, maxDur: 26, minOpacity: 0.35, maxOpacity: 0.7
+      minSize: 16, maxSize: 26, minDur: 26, maxDur: 40, minOpacity: 0.3, maxOpacity: 0.5
     };
-    makeSnow(document.querySelector('.about'), isMobile ? 10 : 18, soft);
-    makeSnow(document.querySelector('.menu'), isMobile ? 10 : 18, soft);
+    makeSnow(document.querySelector('.about'), isMobile ? 3 : 5, soft);
+    makeSnow(document.querySelector('.menu'), isMobile ? 3 : 5, soft);
 
-    // コース（濃い背景）：白い雪
-    makeSnow(document.querySelector('.course'), isMobile ? 14 : 26, {
-      minSize: 8, maxSize: 18, minDur: 12, maxDur: 22, minOpacity: 0.25, maxOpacity: 0.6
+    // コース（濃い背景）
+    makeSnow(document.querySelector('.course'), isMobile ? 4 : 7, {
+      minSize: 16, maxSize: 26, minDur: 24, maxDur: 38, minOpacity: 0.15, maxOpacity: 0.35
     });
   });
 })();

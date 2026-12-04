@@ -423,27 +423,6 @@ body.menu-open { overflow: hidden; }
   }
 }
 
-.course-card.is-premium {
-  background: linear-gradient(180deg, #fbf5ec 0%, var(--color-bg) 100%);
-  outline: 2px solid var(--color-primary);
-  outline-offset: -2px;
-}
-
-.course-ribbon {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 6px 16px;
-  border-radius: 999px;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(217, 121, 105, 0.45);
-}
-
 .course-head {
   text-align: center;
   padding-bottom: 24px;
@@ -558,13 +537,6 @@ body.menu-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-.course-items li.is-signature .dish { color: var(--color-primary); }
-
-.course-items li.is-signature::before {
-  background: var(--color-primary);
-  color: #fff;
-}
-
 .course-cta {
   display: flex;
   align-items: center;
@@ -581,13 +553,12 @@ body.menu-open { overflow: hidden; }
 
 .course-cta svg { width: 18px; height: 18px; }
 
+/* 2つのコースで同じ見た目。ホバー（PC）時だけ塗りつぶし */
 .course-cta:hover,
-.course-card.is-premium .course-cta {
+.course-cta:focus-visible {
   background: var(--color-primary);
   color: #fff;
 }
-
-.course-card.is-premium .course-cta:hover { background: #c9604f; }
 
 .course-notes {
   max-width: 980px;
