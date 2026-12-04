@@ -11,6 +11,15 @@
     return;
   }
 
+  // until（YYYY-MM-DD）の日が終わったら自動で非表示
+  if (config.until) {
+    var parts = String(config.until).split('-');
+    var end = new Date(+parts[0], +parts[1] - 1, +parts[2] + 1); // 翌日 0:00
+    if (!isNaN(end) && new Date() >= end) {
+      return;
+    }
+  }
+
   var bar = document.createElement('div');
   bar.className = 'notice-bar';
   bar.id = 'notice-bar';
