@@ -315,6 +315,8 @@ button {
 /* Floating Clouds */
 .cloud {
   position: absolute;
+  left: 0;
+  will-change: transform, opacity;
   background: white;
   border-radius: 50%;
   opacity: 0;
@@ -439,10 +441,11 @@ button {
   left: 38px;
 }
 
-/* Cloud drift animations - left to right */
+/* Cloud drift animations - left to right
+   left を動かすと毎フレーム再レイアウトになりスマホでカクつくため、transform で動かす */
 @keyframes cloud-drift-1 {
   0% {
-    left: -250px;
+    transform: translate3d(-250px, 0, 0);
     opacity: 0;
   }
   5% {
@@ -452,14 +455,14 @@ button {
     opacity: 0.55;
   }
   100% {
-    left: 110%;
+    transform: translate3d(calc(100vw + 20px), 0, 0);
     opacity: 0;
   }
 }
 
 @keyframes cloud-drift-2 {
   0% {
-    left: 110%;
+    transform: translate3d(calc(100vw + 20px), 0, 0);
     opacity: 0;
   }
   5% {
@@ -469,7 +472,7 @@ button {
     opacity: 0.45;
   }
   100% {
-    left: -250px;
+    transform: translate3d(-250px, 0, 0);
     opacity: 0;
   }
 }

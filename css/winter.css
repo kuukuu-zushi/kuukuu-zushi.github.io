@@ -20,6 +20,8 @@
   z-index: 2;
 }
 
+/* 落下は transform で動かす（top を動かすと毎フレーム再レイアウトになり、スマホでスクロールがカクつく）
+   外側 .snowflake = 落下、内側 .snowflake-inner = 左右の揺れと回転 */
 .snowflake {
   position: absolute;
   top: -40px;
@@ -28,10 +30,18 @@
   text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
   user-select: none;
   will-change: transform;
-  animation-name: snow-fall, snow-sway;
-  animation-timing-function: linear, ease-in-out;
-  animation-iteration-count: infinite, infinite;
-  animation-direction: normal, alternate;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.snowflake-inner {
+  display: block;
+  will-change: transform;
+  animation-name: snow-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
 }
 
 /* 明るい背景の上では、青みのある結晶で見えるように */
@@ -41,8 +51,8 @@
 }
 
 @keyframes snow-fall {
-  from { top: -40px; }
-  to   { top: 105%; }
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, var(--fall, 110vh), 0); }
 }
 
 @keyframes snow-sway {

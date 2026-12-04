@@ -28,18 +28,42 @@
       var glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
       var size = glyph === '•' ? rand(4, 9) : rand(opts.minSize, opts.maxSize);
       var duration = rand(opts.minDur, opts.maxDur);
+      var inner = document.createElement('span');
+      var fallDelay = -rand(0, duration);
+      var swayDur = rand(3, 6);
       flake.className = 'snowflake';
-      flake.textContent = glyph;
+      inner.className = 'snowflake-inner';
+      inner.textContent = glyph;
       flake.style.left = rand(0, 100) + '%';
       flake.style.fontSize = size + 'px';
       flake.style.opacity = rand(opts.minOpacity, opts.maxOpacity).toFixed(2);
-      flake.style.animationDuration = duration + 's, ' + rand(3, 6).toFixed(1) + 's';
-      flake.style.animationDelay = (-rand(0, duration)) + 's, ' + (-rand(0, 6)).toFixed(1) + 's';
-      flake.style.setProperty('--sway', rand(15, 45).toFixed(0) + 'px');
+      flake.style.animationDuration = duration + 's';
+      flake.style.animationDelay = fallDelay + 's';
+      inner.style.animationDuration = swayDur.toFixed(1) + 's';
+      inner.style.animationDelay = (-rand(0, 6)).toFixed(1) + 's';
+      inner.style.setProperty('--sway', rand(15, 45).toFixed(0) + 'px');
+      flake.appendChild(inner);
       layer.appendChild(flake);
     }
     target.appendChild(layer);
+    layers.push(layer);
+    setFall(layer);
   }
+
+  // 落下距離（px）を各セクションの高さに合わせる
+  var layers = [];
+  function setFall(layer) {
+    layer.style.setProperty('--fall', (layer.offsetHeight + 80) + 'px');
+  }
+  function updateFall() {
+    for (var i = 0; i < layers.length; i++) setFall(layers[i]);
+  }
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(updateFall, 200);
+  });
+  window.addEventListener('load', updateFall);
 
   document.addEventListener('DOMContentLoaded', function () {
     var isMobile = window.innerWidth < 768;
