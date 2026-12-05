@@ -101,7 +101,7 @@
 /* 冬季限定バッジ */
 .winter .hero-subtitle-top::before,
 .winter .hero-subtitle-top::after {
-  content: '❄';
+  content: '❄\FE0E';
   display: inline-block;
   margin: 0 0.6em;
   letter-spacing: 0;
@@ -130,17 +130,12 @@
   }
 }
 
-/* 唐辛子の飾りを雪の結晶に */
-.winter .about-highlight::before {
-  content: '❄';
-  color: #c4ae94;
-  opacity: 0.8;
-}
+
 
 /* 予約・アクセスの飾りを雪に */
 .winter .reservation::before,
 .winter .access::before {
-  content: '❄';
+  content: '❄\FE0E';
   color: #b49a7c;
   opacity: 0.12;
 }

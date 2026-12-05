@@ -11,7 +11,8 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion) return;
 
-  var glyphs = ['❄', '❅', '❆'];
+  // '\uFE0E' を付けて、iPhoneで青い絵文字にならず文字の結晶として表示する
+  var glyphs = ['\u2744\uFE0E', '\u2745', '\u2746'];
 
   function rand(min, max) {
     return Math.random() * (max - min) + min;

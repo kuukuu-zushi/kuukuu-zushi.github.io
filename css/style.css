@@ -510,7 +510,7 @@ button {
 }
 
 .about-highlight::before {
-  content: '🌶️';
+  content: none; /* 文字と重なるため飾りは表示しない */
   position: absolute;
   right: 10px;
   top: 50%;
