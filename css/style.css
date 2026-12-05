@@ -775,9 +775,11 @@ button {
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* 看板メニュー4品をPCでは2×2で表示 */
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--spacing-md);
-  margin-bottom: var(--spacing-lg);
+  max-width: 960px;
+  margin: 0 auto var(--spacing-lg);
 }
 
 .menu-card {
