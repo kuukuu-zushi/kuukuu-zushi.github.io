@@ -21,4 +21,6 @@
 - `config/notice.js` … お知らせバナーの内容（告知の変更はここ）
 - `img/` … 画像（ページは `img/` から読み込む）
 - `robots.txt` `sitemap.xml` … 検索エンジン用。内容を更新したら sitemap の lastmod も更新する。
+- `googlec5dd6f8c9cd5241c.html` と index.html の `google-site-verification` メタタグ … Search Console の所有権確認用。**削除しない**。
+- `config/season.js` … 冬仕様（雪）の ON/OFF。冬が終わったら `winter: false`。
 - 店舗情報（営業時間・定休日・電話・価格）を変えるときは、本文・フッター・構造化データ（JSON-LD）・FAQ の全箇所をそろえて直す。
